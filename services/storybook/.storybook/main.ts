@@ -1,6 +1,6 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 
-import { dirname } from "path";
+import { dirname, resolve } from "path";
 
 import { fileURLToPath } from "url";
 
@@ -24,5 +24,18 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-themes"),
   ],
   framework: getAbsolutePath("@storybook/react-vite"),
+  viteFinal: async (config) => ({
+    ...config,
+    resolve: {
+      ...config.resolve,
+      alias: {
+        ...config.resolve?.alias,
+        "@": resolve(
+          dirname(fileURLToPath(import.meta.url)),
+          "../../../packages/react/components/shadCn/vite-project/src",
+        ),
+      },
+    },
+  }),
 };
 export default config;
